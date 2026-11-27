@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pkrig4 Digi-Double Workflow — body gen, mocap retarget + NVIDIA extensions — PeckTD</title>
+<meta name="description" content="The full pkrig4 digi-double workflow in Maya: generate a rigged body, retarget mocap, pull animation from video with NVIDIA GEM-X, fill in-betweens with MotionBricks, and pose hands from a picture.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="../" class="site-logo">peck<span>td</span></a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav class="nav">
+      <div class="nav__item"><a href="../showreels/" class="nav__link">Showreels</a></div>
+      <div class="nav__item"><a href="./" class="nav__link is-active">R&amp;D</a></div>
+      <div class="nav__item"><a href="../old-works/" class="nav__link">Old Works</a></div>
+      <div class="nav__item"><a href="../games/" class="nav__link">Games</a></div>
+      <div class="nav__item"><a href="../resume.html" class="nav__link">Resume</a></div>
+      <div class="nav__item"><a href="../contact.html" class="nav__link">Contact</a></div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="container-narrow article">
+    <a href="./" class="article__back">← R&amp;D</a>
+    <h1>pkrig4 Digi-Double Workflow — body gen, mocap retarget + NVIDIA extensions</h1>
+    <div class="article__meta"><span class="tag">Maya</span><span class="tag">pkrig4</span><span class="tag">MetaHuman</span><span class="tag">HumanIK</span><span class="tag">NVIDIA GEM-X</span><span class="tag">MotionBricks</span></div>
+    <div class="video"><iframe src="https://www.youtube.com/embed/i5r231J6MyI" title="pkrig4 Full Workflow: Body Gen, Mocap Retarget + NVIDIA Extensions" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+
+    <div class="article__body">
+      <p>The full <strong>pkrig4</strong> digi-double workflow in Maya: generate a rigged body, retarget mocap, pull animation from video, fill in-betweens, and pose hands from a picture.</p>
+
+      <h2>01 — Digi-double rig generator (pkrig4-human)</h2>
+      <p>Blend gender and body proportions with sliders, then generate a full pkrig4 biped rig with guides, skin weights and controls in one click. The male base is MetaHuman "Bryan"; the female base is MetaHuman "Lena", generated from <code>Lena.dna</code>. The generator gets better as more base models are parameterized.</p>
+
+      <h2>02 — Motion capture transfer to rig (pkrig mocap)</h2>
+      <p>Retargets Mixamo/BVH mocap onto pkrig4 and MetaHuman rigs with scripted HumanIK. Auto map pose matches the rig to the mocap's T-pose, and single poses can be copied and pasted between frames.</p>
+
+      <h2>03 — Animated skeleton from video</h2>
+      <p>Load a video and it plays on an image plane in the scene. Select a range on the timeline and NVIDIA GEM-X estimates the whole-body motion and keys a SOMA skeleton from the clip. That skeleton then works as a regular mocap source: copy the animation and paste it onto the pkrig4 rig at the frame you want.</p>
+
+      <h2>04 — Generating in-betweens</h2>
+      <p>Select a range between keyed poses and NVIDIA MotionBricks generates the motion to fill it. Fill as many ranges as you need, one after another.</p>
+
+      <h2>05 — Hand pose from a picture</h2>
+      <p>Load a still image, or grab the current video frame. NVIDIA GEM-X Hand Pose detects the hands and estimates the finger pose, which is keyed onto the rig's finger controls at the current frame. It works on both hands or either one, with an optional mirror.</p>
+
+      <p>Each NVIDIA feature is enabled when its tool (GEM-X or MotionBricks) is installed on the machine.</p>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer"><div class="container site-footer__inner"><span>© Attaporn Kanjanasahas</span><span><a href="../resume.html">Resume</a> · <a href="../contact.html">Contact</a></span></div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pkRig Studio — a lightweight, Maya-compatible rigging app — Peck</title>
+<meta name="description" content="pkRig Studio: a lightweight, Maya-compatible app focused only on rigging work — skin weight painting with layers, blend-shape sculpting, and fast compiled rig evaluation. Built with Python, PySide6, OpenGL and numba.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="../" class="site-logo">peck</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav class="nav">
+      <div class="nav__item"><a href="../showreels/" class="nav__link">Showreels</a></div>
+      <div class="nav__item"><a href="./" class="nav__link is-active">R&amp;D</a></div>
+      <div class="nav__item"><a href="../old-works/" class="nav__link">Old Works</a></div>
+      <div class="nav__item"><a href="../games/" class="nav__link">Games</a></div>
+      <div class="nav__item"><a href="../resume.html" class="nav__link">Resume</a></div>
+      <div class="nav__item"><a href="../contact.html" class="nav__link">Contact</a></div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="container-narrow article">
+    <a href="./" class="article__back">← R&amp;D</a>
+    <h1>pkRig Studio — a lightweight, Maya-compatible rigging app</h1>
+    <div class="article__meta"><span>Nov 2026</span><span class="tag">pkrig4</span><span class="tag">Skinning</span><span class="tag">Blend Shapes</span><span class="tag">PySide6</span><span class="tag">OpenGL</span><span class="tag">Claude</span></div>
+    <div class="video"><iframe src="https://www.youtube.com/embed/hqCpaNOmqXE" title="pkRig Studio: A Lightweight, Maya-Compatible Rigging App (Built with Claude)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+
+    <div class="article__body">
+      <p><strong>pkRig Studio</strong> is a lightweight, Maya-compatible app focused only on rigging work: skinning, deformations and blend shapes. It's a personal portfolio project, developed with the help of Claude.</p>
+
+      <h2>Why I built it</h2>
+      <p>In my workflow, rigs are built with Python scripts (my rigging system, <strong>pkrig4</strong>). The parts I still do by hand in Maya are skinning and other deformations. So I'm building an app that has only the features rigging needs, and is tuned for the best performance in exactly those areas.</p>
+      <p>It is not a Maya replacement, far from it. It's a focused tool for testing rigs and working on deformations, with nothing in it that isn't part of the rigging process.</p>
+
+      <h2>In this video</h2>
+      <ul>
+        <li>Opening a production body rig saved from Maya (<code>.ma</code>)</li>
+        <li>Painting skin weights with layers</li>
+        <li>Sculpting blend-shape targets on a MetaHuman-style RigLogic face rig</li>
+      </ul>
+
+      <h2>Highlights</h2>
+      <ul>
+        <li>Reads and writes Maya ASCII (<code>.ma</code>) files</li>
+        <li>Maya-style viewport, Outliner, Channel Box, Attribute Editor and Shape Editor</li>
+        <li>Compiled rig evaluation for fast posing and scrubbing</li>
+        <li>Skin weight painting with layers, blend-shape sculpting</li>
+        <li>Runs pkrig4 build scripts</li>
+      </ul>
+
+      <p>Built with Python, PySide6, OpenGL and numba. Developed with Claude (Anthropic).</p>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer"><div class="container site-footer__inner"><span>© Attaporn Kanjanasahas</span><span><a href="../resume.html">Resume</a> · <a href="../contact.html">Contact</a></span></div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

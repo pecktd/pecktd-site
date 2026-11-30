@@ -46,7 +46,7 @@ Each page is a self-contained HTML file. To change:
 .
 ├── index.html              # Home — hero + featured reel + cards
 ├── showreels/              # 6 reel pages + index
-├── rd/                     # 17 R&D articles + index
+├── rd/                     # 18 R&D articles + index
 ├── old-works/              # 4 archive pages + index
 ├── games/                  # Games index + star-merge/ (copy of pecktd/star-merge: index.html, sprites/, thumb.png)
 ├── resume.html             # Print-friendly

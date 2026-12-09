@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pkcap — a lightweight screen recorder for Windows — Peck</title>
+<meta name="description" content="pkcap: a free, lightweight screen recorder for Windows with a classic desktop look. Area or full-screen capture, webcam, mic and system sound, rolling recording, hotkeys. MP4 output.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0b0d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' fill='%23d8b66a' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="../" class="site-logo">peck</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav class="nav">
+      <div class="nav__item"><a href="../showreels/" class="nav__link">Showreels</a></div>
+      <div class="nav__item"><a href="../rd/" class="nav__link">R&amp;D</a></div>
+      <div class="nav__item"><a href="../old-works/" class="nav__link">Old Works</a></div>
+      <div class="nav__item"><a href="../games/" class="nav__link">Games</a></div>
+      <div class="nav__item"><a href="./" class="nav__link is-active">Software</a></div>
+      <div class="nav__item"><a href="../resume.html" class="nav__link">Resume</a></div>
+      <div class="nav__item"><a href="../contact.html" class="nav__link">Contact</a></div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="container-narrow article">
+    <a href="./" class="article__back">← Software</a>
+    <h1>pkcap — a lightweight screen recorder for Windows</h1>
+    <div class="article__meta"><span>Dec 2026</span><span class="tag">Windows</span><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">FFmpeg</span><span class="tag">Beta</span></div>
+
+    <div class="article__body">
+      <p><img src="pkcap.png" alt="pkcap icon" width="64" height="64" style="float:left;margin:0 14px 8px 0;border:0"><strong>pkcap</strong> is a free, lightweight screen recorder for Windows with a classic desktop look. The settings are part of the main window, so you can record straight away after launching. Recordings are saved as H.264/AAC <code>.mp4</code> files.</p>
+
+      <p style="clear:both"><a class="btn" href="https://github.com/pecktd/pkcap/releases/download/v0.1.0-beta.1/pkcap-0.1.0-beta.1-win64.zip">⬇ Download pkcap 0.1.0 beta 1 (Windows, 64-bit, 140 MB zip)</a></p>
+      <p>Unzip anywhere and run <code>pkcap\pkcap.exe</code>. No installer; FFmpeg is included. <a href="https://github.com/pecktd/pkcap/releases/tag/v0.1.0-beta.1">Release notes</a> · <a href="https://github.com/pecktd/pkcap">Source on GitHub</a></p>
+
+      <h2>Features</h2>
+      <ul>
+        <li><strong>Area or full-screen capture.</strong> A dashed frame marks the recording area: drag its handles to resize, drag the border to move, or type an exact size. <em>Select area…</em> lets you drag out a new area; a single click takes the whole monitor.</li>
+        <li><strong>Webcam</strong> picture-in-picture, recorded with the screen. Move, resize, flip, or switch to 720p.</li>
+        <li><strong>Microphone</strong> with a level control and optional background-noise reduction.</li>
+        <li><strong>System sound</strong>, mixed with the mic or kept on a separate track.</li>
+        <li><strong>Pause / continue, discard, and discard-and-start-over</strong> from a floating control bar, the tray icon or global hotkeys.</li>
+        <li><strong>Rolling recording:</strong> leave it running; on stop only the most recent minutes are saved — handy for catching a hard-to-reproduce crash.</li>
+        <li><strong>Timer</strong> (start at a set time and/or record for a set length) and a 3-2-1 count.</li>
+        <li>pkcap's own frame, toolbar and countdown are kept out of the video.</li>
+      </ul>
+
+      <h2>Default hotkeys</h2>
+      <ul>
+        <li>Record / stop: <code>Ctrl + Alt + F12</code></li>
+        <li>Pause / continue: <code>Ctrl + Alt + F11</code></li>
+        <li>Discard the recording: <code>Ctrl + Alt + F9</code></li>
+        <li>Discard and start over: <code>Ctrl + Alt + F10</code></li>
+      </ul>
+      <p>Change them on the <strong>Hotkeys</strong> tab. They work system-wide, even when pkcap is hidden.</p>
+
+      <h2>Requirements and known limits</h2>
+      <ul>
+        <li>Windows 10 (version 2004) or later, 64-bit.</li>
+        <li>The exe isn't code-signed yet, so Windows SmartScreen may warn on first launch — click <em>More info</em> → <em>Run anyway</em>.</li>
+        <li>Capture is GDI-based; exclusive-fullscreen games may record black.</li>
+      </ul>
+
+      <h2>Feedback</h2>
+      <p>This is a beta, so bug reports and suggestions are very welcome. <a href="https://github.com/pecktd/pkcap/issues/new">Open an issue on GitHub</a> with your pkcap version (shown on the <strong>About</strong> tab), your Windows version and the steps to reproduce.</p>
+
+      <h2>Licence</h2>
+      <p>pkcap is MIT licensed. The download bundles FFmpeg (GPL v3 — <a href="https://github.com/pecktd/pkcap/releases/download/v0.1.0-beta.1/ffmpeg-8.1.1.tar.xz">source</a>), Qt / PySide6 (LGPL v3), Python (PSF), SoundCard and NumPy (BSD). See <code>THIRD_PARTY_NOTICES.txt</code> inside the zip.</p>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer"><div class="container site-footer__inner"><span>© Attaporn Kanjanasahas</span><span><a href="../resume.html">Resume</a> · <a href="../contact.html">Contact</a></span></div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

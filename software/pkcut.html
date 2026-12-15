@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pkcut — a lightweight cut/trim video editor for Windows — Peck</title>
+<meta name="description" content="pkcut: a free, lightweight cut/trim video editor for Windows with DaVinci Resolve style hotkeys. Mark In/Out, ripple delete, blade, J/K/L shuttle, undo/redo, export with FFmpeg.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0b0d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' fill='%23d8b66a' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="../" class="site-logo">peck</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav class="nav">
+      <div class="nav__item"><a href="../showreels/" class="nav__link">Showreels</a></div>
+      <div class="nav__item"><a href="../rd/" class="nav__link">R&amp;D</a></div>
+      <div class="nav__item"><a href="../old-works/" class="nav__link">Old Works</a></div>
+      <div class="nav__item"><a href="../games/" class="nav__link">Games</a></div>
+      <div class="nav__item"><a href="./" class="nav__link is-active">Software</a></div>
+      <div class="nav__item"><a href="../resume.html" class="nav__link">Resume</a></div>
+      <div class="nav__item"><a href="../contact.html" class="nav__link">Contact</a></div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="container-narrow article">
+    <a href="./" class="article__back">← Software</a>
+    <h1>pkcut — a lightweight cut/trim video editor for Windows</h1>
+    <div class="article__meta"><span>Dec 2026</span><span class="tag">Windows</span><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">FFmpeg</span><span class="tag">Source</span></div>
+
+    <div class="article__body">
+      <p><img src="pkcut.png" alt="pkcut icon" width="64" height="64" style="float:left;margin:0 14px 8px 0;border:0"><strong>pkcut</strong> is a free, lightweight cut/trim video editor for Windows with DaVinci Resolve style hotkeys. Open a video, mark In (<code>I</code>) and Out (<code>O</code>), press <code>Backspace</code>, and the rest of the clip closes the gap (ripple delete). When you're done, the edit is exported with FFmpeg.</p>
+
+      <p style="clear:both"><a class="btn" href="https://github.com/pecktd/pkcut">Source on GitHub</a></p>
+      <p>There's no prebuilt download yet. Run it from source, or build a standalone folder yourself (see below).</p>
+
+      <h2>Features</h2>
+      <ul>
+        <li><strong>Ripple delete</strong> an In/Out range or selected clips; the timeline closes the gap.</li>
+        <li><strong>Blade</strong> (<code>Ctrl + B</code>) to split a clip at the playhead, and ripple trim a clip's start or end to the playhead.</li>
+        <li><strong>J/K/L shuttle</strong> with speed-up on repeated presses, frame and second stepping, and jumps between edit points.</li>
+        <li><strong>Zoomable timeline</strong> with a timecode ruler (<code>Ctrl + wheel</code>, <code>Shift + Z</code> to fit).</li>
+        <li><strong>Undo / redo</strong> for every edit.</li>
+        <li><strong>Export</strong> either frame accurate (re-encoded to H.264/AAC, adjustable CRF) or fast (stream copy; cuts snap to keyframes).</li>
+        <li>GPU-drawn video playback; drag and drop a file onto the window to open it.</li>
+      </ul>
+
+      <h2>Hotkeys</h2>
+      <ul>
+        <li>Play / stop: <code>Space</code></li>
+        <li>Play reverse / stop / play forward: <code>J</code> / <code>K</code> / <code>L</code> (press again to speed up)</li>
+        <li>Step 1 frame: <code>Left</code> / <code>Right</code> · step 1 second: <code>Shift + Left</code> / <code>Right</code></li>
+        <li>Previous / next edit point: <code>Up</code> / <code>Down</code> · start / end: <code>Home</code> / <code>End</code></li>
+        <li>Mark In / Out: <code>I</code> / <code>O</code> · go to In / Out: <code>Shift + I</code> / <code>Shift + O</code></li>
+        <li>Clear In / Out / both: <code>Alt + I</code> / <code>Alt + O</code> / <code>Alt + X</code></li>
+        <li>Ripple delete In–Out range (or selected clips): <code>Backspace</code> / <code>Delete</code></li>
+        <li>Blade at the playhead: <code>Ctrl + B</code> (or <code>Ctrl + \</code>)</li>
+        <li>Ripple trim clip start / end to the playhead: <code>Ctrl + Shift + [</code> / <code>Ctrl + Shift + ]</code></li>
+        <li>Select all clips / deselect: <code>Ctrl + A</code> / <code>Esc</code></li>
+        <li>Undo / redo: <code>Ctrl + Z</code> / <code>Ctrl + Shift + Z</code></li>
+        <li>Zoom to fit / in / out: <code>Shift + Z</code> / <code>Ctrl + =</code> / <code>Ctrl + -</code></li>
+        <li>Open video / export: <code>Ctrl + O</code> / <code>Ctrl + E</code> · help: <code>F1</code></li>
+      </ul>
+
+      <h2>Running from source</h2>
+      <p>You need Windows, Python 3.10+, and <code>ffmpeg</code> / <code>ffprobe</code> on the PATH.</p>
+      <pre><code>pip install -r requirements.txt
+pkcut.bat path\to\video.mp4</code></pre>
+      <p>To build a standalone folder, run <code>pip install pyinstaller pillow</code> and then <code>build.bat</code>. It produces <code>dist\pkcut\pkcut.exe</code> with <code>ffmpeg.exe</code> and <code>ffprobe.exe</code> copied in, so the folder runs on machines without FFmpeg installed.</p>
+
+      <h2>Feedback</h2>
+      <p>Bug reports and suggestions are very welcome. <a href="https://github.com/pecktd/pkcut/issues/new">Open an issue on GitHub</a> with your Windows version and the steps to reproduce.</p>
+
+      <h2>Licence</h2>
+      <p>pkcut is MIT licensed. The standalone build bundles FFmpeg (GPL v3), Qt / PySide6 (LGPL v3) and Python (PSF). See <code>THIRD_PARTY_NOTICES.txt</code> and the <code>licenses</code> folder in the repo.</p>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer"><div class="container site-footer__inner"><span>© Attaporn Kanjanasahas</span><span><a href="../resume.html">Resume</a> · <a href="../contact.html">Contact</a></span></div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

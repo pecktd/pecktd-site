@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pkSay — offline voice typing for Windows, made for strong accents — Peck</title>
+<meta name="description" content="pkSay: free, offline push-to-talk voice typing for Windows using Whisper on your GPU. Made for strong non-native accents; speak Thai and get English text.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0b0d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' fill='%23d8b66a' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="../" class="site-logo">peck</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav class="nav">
+      <div class="nav__item"><a href="../showreels/" class="nav__link">Showreels</a></div>
+      <div class="nav__item"><a href="../rd/" class="nav__link">R&amp;D</a></div>
+      <div class="nav__item"><a href="../old-works/" class="nav__link">Old Works</a></div>
+      <div class="nav__item"><a href="../games/" class="nav__link">Games</a></div>
+      <div class="nav__item"><a href="./" class="nav__link is-active">Software</a></div>
+      <div class="nav__item"><a href="../resume.html" class="nav__link">Resume</a></div>
+      <div class="nav__item"><a href="../contact.html" class="nav__link">Contact</a></div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="container-narrow article">
+    <a href="./" class="article__back">← Software</a>
+    <h1>pkSay — offline voice typing for Windows, made for strong accents</h1>
+    <div class="article__meta"><span>Dec 2026</span><span class="tag">Windows</span><span class="tag">Python</span><span class="tag">Whisper</span><span class="tag">CUDA</span><span class="tag">Source</span></div>
+
+    <div class="article__body">
+      <p><img src="pksay.png" alt="pkSay icon" width="64" height="64" style="float:left;margin:0 14px 8px 0;border:0"><strong>pkSay</strong> is free push-to-talk voice typing for Windows. I made it because Windows voice typing (<code>Win + H</code>) can't follow my Thai accent. pkSay runs OpenAI's Whisper (large-v3) locally on the GPU instead. Hold a hotkey, talk, let go, and the text is typed into whatever window has focus: a chat, a browser, VS Code, the Maya script editor. Everything stays on your PC; after the model has downloaded, it works offline.</p>
+
+      <p style="clear:both"><a class="btn" href="https://github.com/pecktd/pksay">Source on GitHub</a></p>
+      <p>There's no prebuilt download yet. Run it from source, or build a standalone folder yourself (see below).</p>
+
+      <h2>Features</h2>
+      <ul>
+        <li><strong>Accent-friendly</strong> speech recognition with Whisper large-v3. A sentence is typed about a second after you stop talking on a mid-range NVIDIA GPU.</li>
+        <li><strong>Speak Thai, get English</strong>: a second hotkey translates as it transcribes, for when a sentence is easier to say in Thai.</li>
+        <li><strong>Hold or tap</strong>: hold the hotkey while you talk, or tap it once to keep listening and tap again to stop.</li>
+        <li><strong>Your words, spelled your way</strong>: a vocabulary list for names and technical terms, plus replacement fixes for words it keeps mishearing.</li>
+        <li><strong>Status window</strong> that never steals focus: ready / listening / typing, a mic level bar, the last typed text, and warnings when the mic is silent.</li>
+        <li><strong>Microphone picker</strong>, tray icon, and start with Windows.</li>
+        <li><strong>Offline and private</strong>: no account, no cloud, no audio leaves the machine.</li>
+      </ul>
+
+      <h2>Hotkeys</h2>
+      <ul>
+        <li>Speak English, type English: <code>Ctrl + Alt + Space</code></li>
+        <li>Speak Thai, type English: <code>Ctrl + Alt + T</code></li>
+        <li>Hold while talking and let go, or tap to start and tap again to stop. Both hotkeys can be changed in <code>config.json</code>.</li>
+      </ul>
+
+      <h2>Running from source</h2>
+      <p>You need Windows and Python 3.12. An NVIDIA GPU is strongly recommended; without one pkSay falls back to the CPU, which is much slower (switch to a smaller model in <code>config.json</code>).</p>
+      <pre><code>py -3.12 -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+pksay.bat</code></pre>
+      <p>The first start downloads the Whisper model (about 3 GB). To build a standalone folder, run <code>.venv\Scripts\pip install pyinstaller</code> and then <code>build.bat</code>. It produces <code>dist\pksay\pksay.exe</code> with the CUDA libraries included (about 2.2 GB), and <code>install.bat</code> installs it with a desktop shortcut.</p>
+
+      <h2>Feedback</h2>
+      <p>Bug reports and suggestions are very welcome, especially from other non-native speakers. <a href="https://github.com/pecktd/pksay/issues/new">Open an issue on GitHub</a> with your Windows version, GPU, and what it typed versus what you said.</p>
+
+      <h2>Licence</h2>
+      <p>pkSay is MIT licensed. A standalone build bundles CTranslate2, faster-whisper, ONNX Runtime, the NVIDIA CUDA libraries, pystray (LGPL v3) and Python (PSF). See <code>THIRD_PARTY_NOTICES.txt</code> in the repo.</p>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer"><div class="container site-footer__inner"><span>© Attaporn Kanjanasahas</span><span><a href="../resume.html">Resume</a> · <a href="../contact.html">Contact</a></span></div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

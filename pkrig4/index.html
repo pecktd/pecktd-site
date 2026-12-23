@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pkrig4 — a modular rigging framework for Maya — Peck</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%230a246a' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23fff' d='M9 3h2v1h-2zM9 4h2v1h-2zM2 5h5v1h-5zM9 5h2v1h-2zM12 5h2v1h-2zM2 6h2v1h-2zM6 6h2v1h-2zM9 6h4v1h-4zM2 7h2v1h-2zM6 7h2v1h-2zM9 7h3v1h-3zM2 8h2v1h-2zM6 8h2v1h-2zM9 8h3v1h-3zM2 9h2v1h-2zM6 9h2v1h-2zM9 9h4v1h-4zM2 10h5v1h-5zM9 10h2v1h-2zM12 10h2v1h-2zM2 11h2v1h-2zM2 12h2v1h-2z'/%3E%3C/svg%3E">
+<meta name="description" content="pkrig4 is a modular rigging framework for Maya: ready-made components, repeatable builds and a typed Python API. Watch the demos.">
+<meta property="og:title" content="pkrig4 — a modular rigging framework for Maya">
+<meta property="og:description" content="pkrig4 is a modular rigging framework for Maya: ready-made components, repeatable builds and a typed Python API. Watch the demos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pkrig.com/pkrig4/">
+<meta property="og:image" content="https://img.youtube.com/vi/jCGevpMBY_c/maxresdefault.jpg">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  .pk-features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px 24px; }
+  .pk-features li { display: flex; gap: 12px; }
+  .pk-features svg { flex: none; margin-top: 2px; }
+  .pk-features h3 { margin: 0 0 2px; font-size: 15px; }
+  .pk-features p { margin: 0; font-size: 13px; line-height: 1.45; color: #333; }
+  .pk-code { margin: 0; padding: 14px 16px; background: #fff; box-shadow: var(--sunken); overflow-x: auto; font: 13px/1.55 var(--font-mono); }
+  .pk-shot { display: block; width: 100%; height: auto; margin: 0 0 18px; border: 2px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+  .pk-points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px 24px; }
+  .pk-points h3 { margin: 0 0 2px; font-size: 15px; }
+  .pk-points p { margin: 0; font-size: 13px; line-height: 1.45; color: #333; }
+  .pk-note { margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="../" class="site-logo">peck</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav class="nav">
+      <div class="nav__item"><a href="../showreels/" class="nav__link">Showreels</a></div>
+      <div class="nav__item"><a href="./" class="nav__link is-active">pkrig4</a></div>
+      <div class="nav__item"><a href="../rd/" class="nav__link">R&amp;D</a></div>
+      <div class="nav__item"><a href="../old-works/" class="nav__link">Old Works</a></div>
+      <div class="nav__item"><a href="../games/" class="nav__link">Games</a></div>
+      <div class="nav__item"><a href="../software/" class="nav__link">Software</a></div>
+      <div class="nav__item"><a href="../resume.html" class="nav__link">Resume</a></div>
+      <div class="nav__item"><a href="../contact.html" class="nav__link">Contact</a></div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <section class="hero">
+      <span class="hero__eyebrow">Rigging framework · Maya 2024+</span>
+      <h1 class="hero__title">pkrig4</h1>
+      <p class="hero__lede">My modular rigging framework for Maya, made for riggers and character TDs. Rigs are put together from ready-made components, built by a script, and can be rebuilt at any time.</p>
+    </section>
+
+    <div class="video"><iframe src="https://www.youtube.com/embed/jCGevpMBY_c" title="Vibe rigging a full character with pkrig4 and pkRig Studio" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <p>A full character rig made with pkrig4: <a href="../rd/pkrig4-vibe-rigging-nam.html">read how Nam was rigged</a></p>
+
+    <section class="section">
+      <div class="section__head"><h2>What it does</h2></div>
+      <ul class="pk-features">
+        <li><svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#000" d="M1 1h6v6h-6z"/><path fill="#008080" d="M2 2h4v4h-4z"/><path fill="#000" d="M9 1h6v6h-6z"/><path fill="#fc0" d="M10 2h4v4h-4z"/><path fill="#000" d="M1 9h6v6h-6z"/><path fill="#fc0" d="M2 10h4v4h-4z"/><path fill="#000" d="M9 9h6v6h-6z"/><path fill="#0a246a" d="M10 10h4v4h-4z"/></svg><div><h3>Ready-made components</h3><p>Spine, arms, legs, digitigrade legs, hands, neck, head, wings and facial parts. Combine them for bipeds, creatures and props.</p></div></li>
+        <li><svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#000" d="M1 11h5v4h-5z"/><path fill="#008080" d="M2 12h3v2h-3z"/><path fill="#000" d="M5 7h5v8h-5z"/><path fill="#fc0" d="M6 8h3v6h-3z"/><path fill="#000" d="M9 2h6v13h-6z"/><path fill="#0a246a" d="M10 3h4v11h-4z"/></svg><div><h3>Step-based builds</h3><p>A rig is a build script made of steps. Run all of it, or stop at any step to paint weights, then rebuild.</p></div></li>
+        <li><svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#000" d="M1 1h14v14h-14z"/><path fill="#0a246a" d="M2 2h12v12h-12z"/><path fill="#fff" d="M4 2h8v5h-8z"/><path fill="#000" d="M9 3h2v3h-2z"/><path fill="#d4d0c8" d="M4 9h8v5h-8z"/><path fill="#000" d="M5 10h6v1h-6z"/><path fill="#000" d="M5 12h6v1h-6z"/></svg><div><h3>Rig data on disk</h3><p>Skin weights, ngSkinTools layers, blend shapes, control shapes and shading are saved to files and read back by the build.</p></div></li>
+        <li><svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0a246a" d="M2 3h9v2h-9z"/><path fill="#0a246a" d="M9 1h2v6h-2z"/><path fill="#0a246a" d="M11 2h1v4h-1z"/><path fill="#0a246a" d="M12 3h2v2h-2z"/><path fill="#008080" d="M5 11h9v2h-9z"/><path fill="#008080" d="M5 9h2v6h-2z"/><path fill="#008080" d="M4 10h1v4h-1z"/><path fill="#008080" d="M2 11h2v2h-2z"/></svg><div><h3>Switching without pops</h3><p>Switch FK/IK or spaces on a built rig and the pose stays where it is. It's one undo step.</p></div></li>
+        <li><svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#000" d="M0 2h16v12h-16z"/><path fill="#fff" d="M1 3h14v10h-14z"/><path fill="#0a246a" d="M1 3h14v2h-14z"/><path fill="#000" d="M3 7h1v1h-1z"/><path fill="#000" d="M4 8h1v1h-1z"/><path fill="#000" d="M3 9h1v1h-1z"/><path fill="#000" d="M6 10h5v1h-5z"/></svg><div><h3>Typed Python API</h3><p>Every Maya node type is a Python class with autocomplete, and connections are written with &gt;&gt;.</p></div></li>
+        <li><svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0a246a" d="M3 3h2v4h-2z"/><path fill="#0a246a" d="M5 6h3v2h-3z"/><path fill="#0a246a" d="M8 8h3v2h-3z"/><path fill="#0a246a" d="M11 9h2v4h-2z"/><path fill="#000" d="M2 1h4v3h-4z"/><path fill="#fc0" d="M3 2h2v1h-2z"/><path fill="#000" d="M6 5h4v5h-4z"/><path fill="#008080" d="M7 6h2v3h-2z"/><path fill="#000" d="M10 12h4v3h-4z"/><path fill="#fc0" d="M11 13h2v1h-2z"/></svg><div><h3>Stretchy, bendy limbs</h3><p>Arms and legs come with stretchy IK, twist joints and bend controls. The bendy parts are built from matrix nodes only.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="section__head"><h2>The workspace</h2></div>
+      <p class="pk-note">Every rig lives in a workspace: one folder with its build script, guides, weights and shapes. This window in Maya opens it, builds it, and saves the data back.</p>
+      <a href="../assets/img/pkrig4-workspace.png"><img class="pk-shot" src="../assets/img/pkrig4-workspace.png" width="1281" height="727" alt="The pkrig4 workspace window in Maya, showing Joe's body workspace: its versions on the left, its files in the middle, and import and export actions for the skin weights on the right" loading="lazy"></a>
+      <ul class="pk-points">
+        <li><h3>Workspaces</h3><p>Every version of the rig, with body, face and assembly side by side. New version starts the next one.</p></li>
+        <li><h3>Files</h3><p>Scenes, control shapes and skin weights by type. Green marks what the last build read.</p></li>
+        <li><h3>Build</h3><p>Run the whole build, or use “Run until here” to stop at any step.</p></li>
+        <li><h3>Import and export</h3><p>Save weights, shapes and other rig data from the scene, and load them back.</p></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="section__head"><h2>Videos</h2></div>
+      <div class="grid">
+        <a class="card" href="../rd/pkrig4-vibe-rigging-nam.html">
+          <div class="card__thumb"><img src="https://img.youtube.com/vi/jCGevpMBY_c/hqdefault.jpg" alt="" loading="lazy"></div>
+          <div class="card__body">
+            <h3 class="card__title">Vibe Rigging a Full Character</h3>
+            <p class="card__desc">Nam, from “To Pee or Not to Pee”: from the guide to a finished, moving rig.</p>
+          </div>
+        </a>
+        <a class="card" href="../rd/pkrig4-maya-to-blender.html">
+          <div class="card__thumb"><img src="../assets/img/pkrig4-maya-to-blender.jpg" alt="" loading="lazy"></div>
+          <div class="card__body">
+            <h3 class="card__title">Maya to Blender</h3>
+            <p class="card__desc">Rigs built in Maya and ported to Blender, with the same controls and animation.</p>
+          </div>
+        </a>
+        <a class="card" href="../rd/pkrig4-claude-rigging-session.html">
+          <div class="card__thumb"><img src="../assets/img/prompt-driven-rigging.jpg" alt="" loading="lazy"></div>
+          <div class="card__body">
+            <h3 class="card__title">Prompt-Driven Rigging with Claude</h3>
+            <p class="card__desc">A pkrig3 character moved to pkrig4, then to Blender, using plain-English prompts.</p>
+          </div>
+        </a>
+        <a class="card" href="../rd/pkrig4-digi-double-workflow.html">
+          <div class="card__thumb"><img src="https://img.youtube.com/vi/i5r231J6MyI/hqdefault.jpg" alt="" loading="lazy"></div>
+          <div class="card__body">
+            <h3 class="card__title">Digi-Double Workflow</h3>
+            <p class="card__desc">Body generator, mocap retarget, motion from video, in-betweens and hand poses.</p>
+          </div>
+        </a>
+        <a class="card" href="../rd/pkrig-studio.html">
+          <div class="card__thumb"><img src="https://img.youtube.com/vi/hqCpaNOmqXE/hqdefault.jpg" alt="" loading="lazy"></div>
+          <div class="card__body">
+            <h3 class="card__title">pkRig Studio</h3>
+            <p class="card__desc">A lightweight, Maya-compatible app for skinning and blend shapes. Runs pkrig4 build scripts.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__head"><h2>In code</h2></div>
+      <p class="pk-note">A tail, a clavicle and an FK/IK arm with space switching:</p>
+      <pre class="pk-code"><code>import pkrig4 as pk
+from pkrig4.components import Arm, Clavicle, FkRig
+
+FkRig(["tail_1_guide", "tail_2_guide", "tail_3_guide"], name="tail", parent=hips_ctrl)
+
+clav = Clavicle("L_clav_guide", "L_upper_arm_guide", side=pk.Side.LEFT, parent=chest_space)
+arm = Arm(
+    ["L_upper_arm_guide", "L_elbow_guide", "L_wrist_guide", "L_hand_guide"],
+    side=pk.Side.LEFT, parent=clav.ctrl, skin_parent=clav.tip_jnt,
+    ik_spaces=[(world_ctrl, "world"), (chest_space, "chest")],
+)
+arm.fk_ik.value = 1             # 0 FK, 1 IK
+arm.ik_space.select("world")</code></pre>
+    </section>
+
+    <section class="section">
+      <div class="section__head"><h2>Status</h2></div>
+      <p class="pk-note">pkrig4 is in development (0.3.0 beta) and isn't available to download. It's the successor to pkrig3, shown in the <a href="../showreels/pkrig3-auto-rig-demo-reel.html">pkrig3 auto-rig demo</a>.</p>
+      <p class="pk-note">Want to see it on a real character, or talk about rigging work?</p>
+      <a class="btn" href="../contact.html">Contact me for a demo</a>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container site-footer__inner"><span>© Attaporn Kanjanasahas</span><span><a href="../resume.html">Resume</a> · <a href="../contact.html">Contact</a></span></div></footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

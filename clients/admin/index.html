@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Portal Admin — Peck</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../css/portal.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%230a246a' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23fff' d='M9 3h2v1h-2zM9 4h2v1h-2zM2 5h5v1h-5zM9 5h2v1h-2zM12 5h2v1h-2zM2 6h2v1h-2zM6 6h2v1h-2zM9 6h4v1h-4zM2 7h2v1h-2zM6 7h2v1h-2zM9 7h3v1h-3zM2 8h2v1h-2zM6 8h2v1h-2zM9 8h3v1h-3zM2 9h2v1h-2zM6 9h2v1h-2zM9 9h4v1h-4zM2 10h5v1h-5zM9 10h2v1h-2zM12 10h2v1h-2zM2 11h2v1h-2zM2 12h2v1h-2z'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="../../" class="site-logo">peck</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav class="nav" hidden>
+      <div class="nav__item"><a href="../" class="nav__link" id="preview">Client view</a></div>
+      <div class="nav__item"><button type="button" class="nav__link" id="log-out">Log out</button></div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="lock" id="login">
+      <h1>Portal admin</h1>
+      <form id="login-form" hidden>
+        <label class="field"><span>Email</span><input type="email" id="email" autocomplete="username"></label>
+        <label class="field"><span>Password</span><input type="password" id="password" autocomplete="current-password"></label>
+        <div class="actions">
+          <button type="submit" class="btn" id="log-in">Log in</button>
+          <button type="button" class="btn" id="forgot">Set or reset password</button>
+        </div>
+      </form>
+      <p id="login-message" role="status">Loading…</p>
+      <noscript><p>This page needs JavaScript.</p></noscript>
+    </div>
+    <p class="message" id="not-admin" hidden>This page is for admins. <a href="../">Open your project</a></p>
+    <div id="admin" hidden>
+    <section class="hero">
+      <span class="hero__eyebrow">Admin</span>
+      <h1 class="hero__title" id="project-name">Projects</h1>
+    </section>
+    <label class="field" id="choose" hidden><span>Project</span><select id="project"></select></label>
+    <p class="message" id="message" role="status">Changes save by themselves, and the client sees them straight away.</p>
+    <p id="no-project" hidden>There are no projects yet. Add one from a file below.</p>
+    <div id="editor" hidden>
+    <section class="section" id="tasks-section">
+      <div class="section__head"><h2>Tasks</h2></div>
+      <div id="tasks"></div>
+    </section>
+    <section class="section" id="received-section">
+      <div class="section__head"><h2>Received from the client</h2></div>
+      <div id="received"></div>
+      <form id="received-form">
+        <label class="field"><span>Character</span><select id="received-asset"></select></label>
+        <label class="field"><span>What you received</span><input type="text" id="received-name" placeholder="Feedback on Rig High"></label>
+        <label class="field"><span>Date</span><input type="date" id="received-date"></label>
+        <button type="submit" class="btn">Add</button>
+      </form>
+    </section>
+    <section class="section" id="milestones-section">
+      <div class="section__head"><h2>Milestones</h2></div>
+      <div id="milestones"></div>
+    </section>
+    <section class="section" id="project-section">
+      <div class="section__head"><h2>Overview text</h2></div>
+      <label class="field"><span>Current phase</span><input type="text" id="phase"></label>
+      <label class="field"><span>Needed from the client, one per line</span><textarea id="needs" rows="4"></textarea></label>
+    </section>
+    <section class="section" id="access-section">
+      <div class="section__head"><h2>Who can see this project</h2></div>
+      <div id="members"></div>
+      <form id="member-form">
+        <label class="field"><span>User UID of the client's login</span><input type="text" id="member" autocomplete="off" spellcheck="false"></label>
+        <button type="submit" class="btn">Add</button>
+      </form>
+      <p class="hint">First add the client's email in Firebase, under Authentication, Users. Then copy the User UID from that list and paste it here. Admins see every project without being added.</p>
+    </section>
+    <div class="actions">
+      <button type="button" class="btn" id="export">Export to Excel</button>
+      <button type="button" class="btn" id="backup">Save a copy as a file</button>
+    </div>
+    </div>
+    <section class="section" id="file-section">
+      <div class="section__head"><h2>Add a project from a file</h2></div>
+      <label class="field"><span>Project file (.json)</span><input type="file" id="file" accept=".json"></label>
+      <div class="actions"><button type="button" class="btn" id="import" hidden>Add</button></div>
+    </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container site-footer__inner"><span>© Attaporn Kanjanasahas</span><span>Portal admin</span></div></footer>
+<script src="../../assets/js/main.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/export.js"></script>
+<script type="module" src="../js/admin.js" onerror="document.getElementById('login-message').textContent='The login could not be loaded. Please check your connection and reload the page.'"></script>
+</body>
+</html>
